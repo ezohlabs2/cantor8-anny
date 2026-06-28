@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Private keys — never commit these
+anny_key.pem
+anny_state.json
+client_secret.txt
+
+# Temporary signing artefacts (shouldn't exist but just in case)
+*.bin

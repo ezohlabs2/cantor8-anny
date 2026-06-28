@@ -1,0 +1,19 @@
+{
+  "name": "cantor8-anny",
+  "version": "1.0.0",
+  "description": "Canton Network hackathon submission — external party toolkit for 'anny' (TypeScript)",
+  "type": "commonjs",
+  "scripts": {
+    "onboard":   "tsx src/onboard.ts",
+    "preapproval": "tsx src/preapproval.ts",
+    "balance":   "tsx src/balance.ts",
+    "transfer":  "tsx src/transfer.ts",
+    "accept":    "tsx src/acceptTransfer.ts",
+    "auth:test": "tsx src/auth.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
