@@ -37,9 +37,12 @@ import {
 // ── Types ─────────────────────────────────────────────────────
 
 interface TransferFactoryResponse {
-  factoryId:        string;
-  choiceContext:    { choiceContextData: unknown };
-  disclosedContracts: unknown[];
+  factoryId:     string;
+  transferKind:  string;
+  choiceContext: {
+    choiceContextData:  unknown;
+    disclosedContracts: unknown[];
+  };
 }
 
 // ── Helpers ───────────────────────────────────────────────────
@@ -81,6 +84,10 @@ async function callTransferFactory(
         requestedAt:  nowStr,
         executeBefore: expiryStr,
         meta: { values: {} },
+      },
+      extraArgs: {
+        meta: { values: {} },
+        context: { values: {} },  // placeholder — factory fills the real context
       },
     },
   };
@@ -162,7 +169,8 @@ async function main() {
     sender, recipient, amount, selectedCids, nowStr, expiryStr
   );
   console.log("  Factory ID:", factoryResp.factoryId);
-  console.log(`  Disclosed contracts: ${factoryResp.disclosedContracts.length}`);
+  const disclosedContracts = factoryResp.choiceContext.disclosedContracts;
+  console.log(`  Disclosed contracts: ${disclosedContracts.length}`);
 
   // ── Step 3: Prepare ──────────────────────────────────────
   const templateId = `${TRANSFER_PKG_ID}:Splice.Api.Token.TransferInstructionV1:TransferFactory`;
@@ -173,7 +181,7 @@ async function main() {
     actAs:                      [sender],
     synchronizerId:             SYNCHRONIZER_ID,
     packageIdSelectionPreference: [TRANSFER_PKG_ID],
-    disclosedContracts:         factoryResp.disclosedContracts,
+    disclosedContracts,
     commands: [
       {
         ExerciseCommand: {
@@ -181,6 +189,7 @@ async function main() {
           contractId: factoryResp.factoryId,
           choice:     "TransferFactory_Transfer",
           choiceArgument: {
+            expectedAdmin: DSO_PARTY,
             transfer: {
               sender,
               receiver: recipient,

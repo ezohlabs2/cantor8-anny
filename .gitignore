@@ -6,5 +6,8 @@ anny_key.pem
 anny_state.json
 client_secret.txt
 
+# Markdown docs (kept local only)
+*.md
+
 # Temporary signing artefacts (shouldn't exist but just in case)
 *.bin
